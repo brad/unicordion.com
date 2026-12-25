@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Upgrade to Pro — Again Mail — Unicordion</title><meta name="description" content="Again Mail Pro is $29/year, billed through Paddle."><meta name="robots" content="noindex"><link rel="icon" type="image/svg+xml" href="../../favicon.svg" sizes="32x32"><link rel="icon" type="image/svg+xml" href="../../favicon.svg"><link rel="apple-touch-icon" href="../../logo.svg"><meta property="og:image" content="https://unicordion.com/logo.svg"><link rel="stylesheet" href="../../style.css?v=3">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Upgrade to Pro — Again Mail — Unicordion</title><meta name="description" content="Again Mail Pro is $29/year, billed through Paddle."><meta name="robots" content="noindex"><link rel="icon" type="image/svg+xml" href="../../favicon.svg" sizes="32x32"><link rel="icon" type="image/svg+xml" href="../../favicon.svg"><link rel="apple-touch-icon" href="../../logo.svg"><meta property="og:image" content="https://unicordion.com/logo.svg"><link rel="stylesheet" href="../../style.css?v=3"><style>#open[hidden]{display:none!important}</style>
 <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 </head><body><header><div class="wrap nav"><a class="logo" href="../../index.html"><img class="mark" src="../../logo.svg" alt="" width="34" height="34">Unicordion</a><nav><a href="../../index.html#selected-work">Selected work</a><a href="../../index.html#studio">Studio</a><a href="support.html">Support</a></nav></div></header>
 <main class="doc" style="min-height:calc(100vh - 240px)"><p class="kicker">Gmail</p><h1>Again Mail Pro</h1>
@@ -21,11 +21,22 @@
   }
   var transactionId = params.get("_ptxn") || "";
   if (!transactionId && !userId) {
-    status.textContent = "To link Pro to your account, open Upgrade from inside Again Mail in Gmail, then complete checkout from that link.";
+    status.innerHTML = "<strong>This checkout link is missing your Again Mail account.</strong> " +
+      "Pro has to be linked to the Google account you use with Again Mail, so checkout cannot start from this bare link. " +
+      "Open Gmail on a computer, open Again Mail in the right sidebar, and choose <strong>Upgrade to Pro</strong> there. " +
+      "That button opens this page with your account attached.";
+    button.textContent = "Open Gmail";
+    button.hidden = false;
+    button.addEventListener("click", function () {
+      window.location.href = "https://mail.google.com/mail/u/0/";
+    });
     return;
   }
   if (!window.Paddle) {
     status.textContent = "Checkout could not load. Check your connection or ad blocker, then reload this page.";
+    button.textContent = "Reload checkout";
+    button.hidden = false;
+    button.addEventListener("click", function () { window.location.reload(); });
     return;
   }
   Paddle.Initialize({
@@ -38,7 +49,10 @@
         status.textContent = "Checkout closed before payment. No charge was made.";
         button.hidden = false;
       } else if (event.name === "checkout.error") {
-        status.textContent = "Checkout hit an error. No charge was made; try again or email support@unicordion.com.";
+        var detail = event.data && (event.data.error || event.data.message || event.data.code);
+        status.textContent = "Checkout hit an error. No charge was made; try again or email support@unicordion.com." +
+          (detail ? " (" + detail + ")" : "");
+        button.textContent = "Open checkout";
         button.hidden = false;
       }
     }
@@ -48,14 +62,21 @@
     status.textContent = "Opening secure checkout…";
     var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
     var settings = { displayMode: "overlay", theme: dark ? "dark" : "light", locale: "en" };
-    if (transactionId) {
-      Paddle.Checkout.open({ transactionId: transactionId, settings: settings });
-    } else {
-      Paddle.Checkout.open({
-        items: [{ priceId: PRICE_ID, quantity: 1 }],
-        customData: { user_id: userId },
-        settings: settings
-      });
+    try {
+      if (transactionId) {
+        Paddle.Checkout.open({ transactionId: transactionId, settings: settings });
+      } else {
+        Paddle.Checkout.open({
+          items: [{ priceId: PRICE_ID, quantity: 1 }],
+          customData: { user_id: userId },
+          settings: settings
+        });
+      }
+    } catch (e) {
+      status.textContent = "Checkout could not open. No charge was made; try again or email support@unicordion.com." +
+        (e && e.message ? " (" + e.message + ")" : "");
+      button.textContent = "Open checkout";
+      button.hidden = false;
     }
   }
   button.addEventListener("click", openCheckout);
