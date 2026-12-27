@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Natural Searchers for Jira Cloud alternative</title><meta name="description" content="Migrating Natural Searchers for Jira to Jira Cloud? Natural Sort Key is a native Forge replacement for natural JQL sorting. JRACLOUD-79520 was closed Won't Fix."><link rel="canonical" href="https://unicordion.com/apps/natural-sort-key/migrate.html"><link rel="icon" type="image/svg+xml" href="../../favicon.svg"><link rel="apple-touch-icon" href="../../logo.svg"><meta property="og:image" content="https://unicordion.com/logo.svg"><meta property="og:title" content="Natural Searchers for Jira Cloud alternative — Natural Sort Key"><meta property="og:description" content="Move natural sorting from Natural Searchers for Jira (Data Center) to Jira Cloud with Natural Sort Key. Runs on Atlassian, with zero external egress."><link rel="stylesheet" href="../../style.css?v=5"></head><body><header><div class="wrap nav"><a class="logo" href="../../index.html"><img class="mark" src="../../logo.svg" alt="" width="34" height="34">Unicordion</a><nav><a href="../../index.html#selected-work">Selected work</a><a href="../../index.html#studio">Studio</a><a href="support.html">Support</a></nav></div></header><main class="doc"><p class="kicker">Jira Cloud</p>
+    <h1>Natural Searchers for Jira Cloud alternative</h1>
+    <p class="tagline">Migrating Natural Searchers to Jira Cloud</p>
+    <p>Coming from <strong>Natural Searchers for Jira</strong> (Data Center, by BOOTIQ)? That app has about 255 Data Center installs and no Jira Cloud version. Atlassian also closed <a href="https://jira.atlassian.com/browse/JRACLOUD-79520">JRACLOUD-79520</a> as Won't Fix, so Jira Cloud still sorts text one character at a time. <strong>Natural Sort Key for Jira</strong> is Unicordion's native Atlassian Forge app for that gap: a read-only natural-sort key that JQL can <code>ORDER BY</code>.</p>
+    <p>Natural Sort Key was submitted to the Atlassian Marketplace on December 24, 2026 (<code>com.unicordion.natural-sort-key</code>) and is pending Atlassian approval. The public listing will be linked from this site after approval. For availability, email <a href="mailto:support@unicordion.com">support@unicordion.com</a>.</p>
+    <p><a href="index.html">Natural Sort Key overview</a></p>
+
+    <h2>Why Cloud sorting breaks alphanumeric fields</h2>
+    <p>Jira Cloud compares text character by character. That lexicographical order puts <em>Item 10</em> before <em>Item 2</em>, and <em>v1.10</em> before <em>v1.2</em>, because <code>1</code> comes before <code>2</code>. Saved filters, boards, and dashboards that used natural order on Data Center come out wrong after the move unless JQL sorts a field that already encodes natural order.</p>
+    <p>Natural Sort Key writes a zero-padded key from the source field you choose. JQL then sorts that key the way people read: <em>Item 2</em> before <em>Item 10</em>, and <em>v1.2</em> before <em>v1.10</em>.</p>
+
+    <h2>Data Center and Jira Cloud</h2>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Compare</th>
+            <th scope="col">Natural Searchers for Jira</th>
+            <th scope="col">Natural Sort Key for Jira</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Platform</th>
+            <td data-label="Natural Searchers for Jira">Jira Data Center</td>
+            <td data-label="Natural Sort Key for Jira">Jira Cloud</td>
+          </tr>
+          <tr>
+            <th scope="row">Cloud listing</th>
+            <td data-label="Natural Searchers for Jira">No Jira Cloud version</td>
+            <td data-label="Natural Sort Key for Jira">Native Forge app, submitted December 24, 2026, pending Atlassian approval</td>
+          </tr>
+          <tr>
+            <th scope="row">What admins get</th>
+            <td data-label="Natural Searchers for Jira">Natural sorting on Data Center</td>
+            <td data-label="Natural Sort Key for Jira">Read-only <strong>Natural sort key</strong> field for JQL <code>ORDER BY</code></td>
+          </tr>
+          <tr>
+            <th scope="row">Where it runs</th>
+            <td data-label="Natural Searchers for Jira">Your Data Center deployment</td>
+            <td data-label="Natural Sort Key for Jira">Runs on Atlassian. No external servers, no data leaves Atlassian Cloud</td>
+          </tr>
+          <tr>
+            <th scope="row">Existing issues</th>
+            <td data-label="Natural Searchers for Jira">Stays on Data Center until you migrate the site</td>
+            <td data-label="Natural Sort Key for Jira">Async backfill from the app admin page after install</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>How Natural Sort Key works</h2>
+    <ul>
+      <li>Maintains a read-only, zero-padded natural-sort key custom field so JQL <code>ORDER BY</code> sorts alphanumeric strings naturally.</li>
+      <li>Updates the key on issue events through Forge triggers, and includes an async backfill for existing issues.</li>
+      <li>Supports a global source field and per-project/space source fields in Jira admin.</li>
+      <li>Lets you choose how dotted numbers sort: version numbers (<em>1.9</em> before <em>1.10</em>) or decimals (<em>1.10</em> before <em>1.9</em>).</li>
+      <li>Runs on Atlassian with zero external egress. Requested scopes are <code>read:jira-work</code>, <code>write:app-data:jira</code>, and <code>storage:app</code>.</li>
+    </ul>
+
+    <h2>Migration guide</h2>
+    <ol>
+      <li><strong>Install on Jira Cloud.</strong> After Atlassian approves the Marketplace listing, install Natural Sort Key on the Cloud site. Until the listing is public, email <a href="mailto:support@unicordion.com">support@unicordion.com</a> for availability. You need to be a Jira administrator.</li>
+      <li><strong>Configure the source field.</strong> Open <strong>Jira settings → Apps → Natural Sort Key</strong>. Under <strong>Source field</strong>, choose Summary or the single-line text field that held the values you sorted on Data Center. Optionally set a <strong>Per-space source field</strong> for individual spaces. Choose how numbers with a dot should sort, then <strong>Save settings</strong>.</li>
+      <li><strong>Backfill existing issues.</strong> Choose <strong>Update existing issues now</strong>. New and edited issues get their key automatically after that. If older issues still have an empty key, run <strong>Update existing issues</strong> again.</li>
+      <li><strong>Update saved JQL.</strong> Point filters, boards, and dashboards at the key, for example <code>ORDER BY "Natural sort key" ASC</code>. Sorting works even when the field is not on a screen. Add <strong>Natural sort key</strong> to screens only if people need to see the stored key.</li>
+    </ol>
+    <p>After the Cloud install, recreate the source-field choice in Natural Sort Key, run the backfill, then edit each saved query that still orders by the original text field.</p>
+
+    <h2>FAQ</h2>
+    <details>
+      <summary>Does issue data leave Atlassian Cloud?</summary>
+      <p>No. Natural Sort Key is a 100% native Forge app. It runs on Atlassian, has no external servers, and sends no data outside Atlassian Cloud. It reads the source field you choose, writes the derived key on the same issue, and stores settings in Forge storage for your site. Unicordion cannot see your site data. Security reports go to <a href="mailto:security@unicordion.com">security@unicordion.com</a>.</p>
+    </details>
+    <details>
+      <summary>What about existing issues after install?</summary>
+      <p>After install, run the async backfill from the admin page with <strong>Update existing issues now</strong>. Forge triggers then keep keys current when issues are created or edited. If you change the source field or dotted-number mode, save settings and run the backfill again.</p>
+    </details>
+    <details>
+      <summary>Does this work with existing JQL filters?</summary>
+      <p>Yes, after you change the sort clause. Keep the rest of the filter, and replace <code>ORDER BY</code> on the original text field with <code>ORDER BY "Natural sort key" ASC</code> or <code>DESC</code>. Filters that still order by Summary or another plain text field keep Jira Cloud's character-by-character order.</p>
+    </details>
+    <details>
+      <summary>What does it cost, and how do I get support?</summary>
+      <p>Natural Sort Key is free for sites with up to 10 users. Paid Marketplace pricing will appear on the listing after Atlassian approval. For setup help, migration questions, or listing status, email <a href="mailto:support@unicordion.com">support@unicordion.com</a>. Include your site URL, the source field, an example issue key, and the JQL you used.</p>
+    </details>
+    <details>
+      <summary>Is this a replacement for JRACLOUD-79520?</summary>
+      <p>Atlassian closed <a href="https://jira.atlassian.com/browse/JRACLOUD-79520">JRACLOUD-79520</a> as Won't Fix. Jira Cloud still has no native natural sort for text fields. Natural Sort Key fills that gap with a sortable key field rather than changing Jira's built-in text sort.</p>
+    </details>
+
+    <h2>Next step</h2>
+    <p>Read the <a href="index.html">Natural Sort Key overview</a>, the <a href="support.html">setup notes</a>, and the <a href="privacy.html">privacy policy</a>. Questions: <a href="mailto:support@unicordion.com">support@unicordion.com</a>.</p>
+  </main><footer><div class="wrap foot"><span class="footbrand"><img src="../../logo.svg" alt="" width="26" height="26"><span>© 2026 Unicordion</span></span><span><a href="privacy.html">Privacy</a> <a href="terms.html">Terms</a> <a href="support.html">Support</a></span></div></footer></body></html>
