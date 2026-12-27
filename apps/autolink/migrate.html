@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AutoLink Plugin for Jira Cloud alternative</title><meta name="description" content="Migrating AutoLink Plugin for Jira to Jira Cloud? AutoLink for Jira automatically links issues mentioned in comments, descriptions, and summaries. Native Forge app, pending Atlassian approval."><link rel="canonical" href="https://unicordion.com/apps/autolink/migrate.html"><link rel="icon" type="image/svg+xml" href="../../favicon.svg"><link rel="apple-touch-icon" href="../../logo.svg"><meta property="og:image" content="https://unicordion.com/logo.svg"><meta property="og:title" content="AutoLink Plugin for Jira Cloud alternative — AutoLink for Jira"><meta property="og:description" content="Move automatic issue linking from AutoLink Plugin for Jira (Data Center) to Jira Cloud with AutoLink for Jira. Runs on Atlassian, with zero external egress."><link rel="stylesheet" href="../../style.css?v=5"></head><body><header><div class="wrap nav"><a class="logo" href="../../index.html"><img class="mark" src="../../logo.svg" alt="" width="34" height="34">Unicordion</a><nav><a href="../../index.html#selected-work">Selected work</a><a href="../../index.html#studio">Studio</a><a href="support.html">Support</a></nav></div></header><main class="doc"><p class="kicker">Jira Cloud</p>
+    <h1>AutoLink Plugin for Jira Cloud alternative</h1>
+    <p class="tagline">Migrating AutoLink Plugin to Jira Cloud</p>
+    <p>Coming from <strong>AutoLink Plugin for Jira</strong> (Data Center, by Atlassian)? That plugin has about 424 Data Center installs, is marked Unsupported, and has no Jira Cloud version. After a Cloud move, typing an issue key such as <code>PROJ-123</code> in a comment, description, or summary no longer creates a Jira issue link on its own. <strong>AutoLink for Jira</strong> is Unicordion's native Atlassian Forge app for that gap: it automatically links Jira issues mentioned in comments, descriptions, and summaries on Cloud.</p>
+    <p>AutoLink for Jira was submitted to the Atlassian Marketplace on December 24, 2026 (<code>com.unicordion.autolink</code>, Marketplace ID <code>686639158</code>) and is pending Atlassian approval. The public listing will be linked from this site after approval. For availability, email <a href="mailto:support@unicordion.com">support@unicordion.com</a>.</p>
+    <p><a href="index.html">AutoLink for Jira overview</a></p>
+
+    <h2>Why mentioned issue keys stop linking on Cloud</h2>
+    <p>AutoLink Plugin for Jira is Data Center-only and has no Jira Cloud version. After a move to Cloud, teams that need mentioned issue keys to become Jira issue links have no listing of that plugin to install.</p>
+    <p>AutoLink for Jira watches summary, description, and comments on Jira Cloud. When someone types a key such as <code>PROJ-123</code>, the app creates the issue link with the link type you choose in admin.</p>
+
+    <h2>Data Center and Jira Cloud</h2>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Compare</th>
+            <th scope="col">AutoLink Plugin for Jira</th>
+            <th scope="col">AutoLink for Jira</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Platform</th>
+            <td data-label="AutoLink Plugin for Jira">Jira Data Center</td>
+            <td data-label="AutoLink for Jira">Jira Cloud</td>
+          </tr>
+          <tr>
+            <th scope="row">Cloud listing</th>
+            <td data-label="AutoLink Plugin for Jira">No Jira Cloud version</td>
+            <td data-label="AutoLink for Jira">Native Forge app, submitted December 24, 2026, pending Atlassian approval</td>
+          </tr>
+          <tr>
+            <th scope="row">Support status</th>
+            <td data-label="AutoLink Plugin for Jira">Marked Unsupported; about 424 Data Center installs</td>
+            <td data-label="AutoLink for Jira">Unicordion Forge app for Jira Cloud</td>
+          </tr>
+          <tr>
+            <th scope="row">What admins get</th>
+            <td data-label="AutoLink Plugin for Jira">Data Center plugin; no Jira Cloud version</td>
+            <td data-label="AutoLink for Jira">Automatic issue links when a key is typed in summary, description, or comments</td>
+          </tr>
+          <tr>
+            <th scope="row">Where it runs</th>
+            <td data-label="AutoLink Plugin for Jira">Your Data Center deployment</td>
+            <td data-label="AutoLink for Jira">Runs on Atlassian. No external servers, no data leaves Atlassian Cloud</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>How AutoLink for Jira works</h2>
+    <ul>
+      <li>Automatically creates a Jira issue link whenever someone types an issue key (like <code>PROJ-123</code>) in an issue's <strong>summary</strong>, <strong>description</strong>, or <strong>comments</strong>.</li>
+      <li>Runs on Atlassian Forge triggers (<code>created</code>, <code>updated</code>, <code>commented</code>) using Jira's Atlassian Document Format (ADF) parser.</li>
+      <li>Skips self-links, skips issues that are already linked (preventing duplicates and trigger loops), ignores keys inside code blocks and inline code (configurable, on by default), and handles missing or inaccessible target keys without failing the rest of a batch.</li>
+      <li>Jira Admin configuration lives at <strong>Jira settings → Apps → AutoLink for Jira</strong>: master enable/disable, project scope (All projects, Only selected projects, or Exclude selected projects), configurable issue link type populated from Jira's link types (defaults to <code>Relates</code>), field toggles for Summary, Description, and Comments, and the ignore-keys-inside-code toggle.</li>
+      <li>Runs on Atlassian with zero external egress. No external servers, no analytics, no data leaves Atlassian Cloud. Requested scopes are <code>read:jira-work</code>, <code>write:jira-work</code>, and <code>storage:app</code>.</li>
+    </ul>
+
+    <h2>Migration guide</h2>
+    <ol>
+      <li><strong>Install after approval.</strong> After Atlassian approves the Marketplace listing, install AutoLink for Jira on the Cloud site. Until the listing is public, email <a href="mailto:support@unicordion.com">support@unicordion.com</a> for availability. You need to be a Jira administrator.</li>
+      <li><strong>Open the admin page.</strong> Go to <strong>Jira settings → Apps → AutoLink for Jira</strong>.</li>
+      <li><strong>Pick project scope, link type, and scanned fields.</strong> Turn the master toggle on. Choose All projects, Only selected projects, or Exclude selected projects. Pick the issue link type from Jira's link types (the default is <code>Relates</code>). Enable Summary, Description, and Comments as needed. Leave ignore keys inside code blocks and inline code on unless you want those keys linked too.</li>
+      <li><strong>Test by mentioning an issue key.</strong> In a project that is in scope, mention a real issue key in a comment or description, for example <code>PROJ-123</code>. Confirm that AutoLink for Jira creates the issue link.</li>
+    </ol>
+    <p>After the Cloud install, recreate the project scope, link type, and field choices in AutoLink for Jira, then test a mention in a comment or description.</p>
+
+    <h2>FAQ</h2>
+    <details>
+      <summary>Does issue data leave Atlassian Cloud?</summary>
+      <p>No. AutoLink for Jira is a 100% native Forge app. It runs on Atlassian, has no external servers, sends no analytics, and sends no data outside Atlassian Cloud. It reads the summary, description, and comments you enable, creates Jira issue links on the same site, and stores settings in Forge storage for your site. Unicordion cannot see your site data. Security reports go to <a href="mailto:security@unicordion.com">security@unicordion.com</a>.</p>
+    </details>
+    <details>
+      <summary>Does it link keys inside code blocks, or create duplicate links?</summary>
+      <p>By default, AutoLink for Jira ignores keys inside code blocks and inline code. That toggle is configurable and on by default. The app also skips self-links and skips issues that are already linked, which prevents duplicate links and trigger loops. Missing or inaccessible target keys are skipped without failing the rest of a batch.</p>
+    </details>
+    <details>
+      <summary>Can I limit AutoLink for Jira to some projects?</summary>
+      <p>Yes. On the admin page, set project scope to All projects, Only selected projects, or Exclude selected projects. You can also turn scanning on or off for Summary, Description, and Comments, and choose the issue link type. The master enable/disable toggle turns the app off without uninstalling it.</p>
+    </details>
+    <details>
+      <summary>What does it cost, and how do I get support?</summary>
+      <p>AutoLink for Jira is paid via the Atlassian Marketplace: <strong>$5/month flat</strong> for sites up to 10 users, and <strong>$0.50/user/month</strong> for 11–100 users, tapering lower for larger tiers. Annual billing is available at 10× monthly. For setup help, migration questions, or listing status, email <a href="mailto:support@unicordion.com">support@unicordion.com</a>. Include your site URL, an example issue key, the field where you typed it, and the project scope you chose.</p>
+    </details>
+    <details>
+      <summary>Is the Marketplace listing live yet?</summary>
+      <p>Not yet. AutoLink for Jira was submitted on December 24, 2026 (<code>com.unicordion.autolink</code>, Marketplace ID <code>686639158</code>) and is pending Atlassian approval. This site will link the public listing after approval. Until then, email <a href="mailto:support@unicordion.com">support@unicordion.com</a> for availability.</p>
+    </details>
+
+    <h2>Next step</h2>
+    <p>Read the <a href="index.html">AutoLink for Jira overview</a>, the <a href="support.html">setup notes</a>, and the <a href="privacy.html">privacy policy</a>. Questions: <a href="mailto:support@unicordion.com">support@unicordion.com</a>.</p>
+  </main><footer><div class="wrap foot"><span class="footbrand"><img src="../../logo.svg" alt="" width="26" height="26"><span>© 2026 Unicordion</span></span><span><a href="privacy.html">Privacy</a> <a href="terms.html">Terms</a> <a href="support.html">Support</a></span></div></footer></body></html>
