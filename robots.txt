@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# Utility checkout requires query params and is marked noindex
+Disallow: /apps/again-mail/checkout.html
+Disallow: /apps/recurring-email/checkout.html
+
+# Deprecated Again Mail redirect stubs
+Disallow: /apps/recurring-email/
+
+Sitemap: https://unicordion.com/sitemap.xml
